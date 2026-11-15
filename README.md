@@ -1,88 +1,69 @@
-# Introduction
-Use the `macos-setup-script.sh` shell script to install your favourite macOS utilities and apps on command line.
+# macOS setup
 
-# Steps
-1. Download the macos-setup-script.sh onto the root folder of your development environment. For me, it is `~/dev`.
-2. Make it executable by running `chmod +x macos-setup-script.sh`
-3. Execute the command `./macos-setup-script.sh` and watch magic happen. Or go fetch a coffee while your machine loads up on the goodies
+This repository contains `macos-setup-script.sh`, a Bash script for installing
+Homebrew command-line packages and applications on a new or freshly installed
+Mac. It supports Apple Silicon and Intel Homebrew installations.
 
-Special note: you may be asked to enter your macOS password to execute `sudo` installations, so drink your coffee at your desk!
+## Test without making changes
 
-# Tested on
-- Sonoma
-- Ventura
-- Big Sur
-- Catalina
-- Monterey
+Run a dry run to print the commands and shell-profile edits the setup would
+perform without installing software or changing files:
 
-# Comes with
-## OS utilities
-- Homebrew
-- GNU core utils
-## dev packages
-- git
-- markdown
-- npm
-- python
-- wget
-- tmux
-- dotnet
-- docker
-- azure-cli
-- pyenv
-- nvm
-- node
-- typescript
+```bash
+./macos-setup-script.sh --dry-run
+```
 
-## apps
-### dev tools
-- iterm2
-- powershell
-- anaconda
-- visual-studio-code
-- sublime-text
-- sublime-merge
-- dbeaver-community
-- postman
+The dry run may check whether Xcode Command Line Tools and Homebrew are
+available, but it does not install them. On a new Mac, if the tools are
+missing, the output shows the install command that would be run.
 
-#### VS Code Packages
-- ms-python.python
-- ms-toolsai.jupyter
-- ms-dotnettools.csharp
-- ms-vscode.azure-account
-- vsciot-vscode.azure-iot-tools
-- dbaeumer.vscode-eslint
-- christian-kohler.path-intellisense
-- esbenp.prettier-vscode
-- wallabyjs.wallaby-vscode
-- mtxr.sqltools
-- waderyan.nodejs-extension-pack
-- quicktype.quicktype
-- humao.rest-client
-- eamodio.gitlens
-- 2gua.rainbow-brackets
-- wayou.vscode-todo-highlight
-- chakrounanas.turbo-console-log
+## Run setup
 
-### collaboration
-- slack
-- zoom
-- macdown
+1. Review the package and cask lists in `macos-setup-script.sh`.
+2. Make the script executable if needed:
 
-### popular third party mac widgets
+   ```bash
+   chmod +x macos-setup-script.sh
+   ```
 
-- numi
-- rectangle
-- alfred
-- cheatsheet
-## - fliqlo
-## - aerial
+3. Run it:
 
-### multimedia
-- vlc
-- plex
-- transmission
+   ```bash
+   ./macos-setup-script.sh
+   ```
 
-### others
-- microsoft-edge
-- obsidian
+The script requires macOS and the Xcode Command Line Tools. If those tools
+aren't installed, it starts the macOS installer and exits; complete that
+installation, then run the setup script again. Homebrew may also request
+administrator authorization during installation.
+
+The script installs the listed Homebrew formulae and casks, configures Homebrew
+in the zsh and Bash profile files, configures nvm, and installs the Node.js LTS
+release as the default. Re-running it is supported; it avoids adding duplicate
+profile lines.
+
+## Installed packages
+
+### Homebrew formulae
+
+- `coreutils`, `findutils`, `gnu-indent`, `gnu-sed`, `gnu-tar`, `gnu-which`,
+  `grep`
+- `bash`, `git`, `nvm`, `tmux`, `wget`
+
+GNU utilities retain their `g`-prefixed executable names, and the script does
+not replace the macOS defaults.
+
+### Homebrew casks
+
+- `adobe-acrobat-reader`, `brave-browser`, `canva`, `daisydisk`, `discord`,
+  `google-drive`, `hermes-desktop`, `ibkr`, `itsycal`,
+  `jellyfin-media-player`, `ledger-wallet`
+- `microsoft-auto-update`, `microsoft-edge`, `microsoft-teams`,
+  `mkvtoolnix-app`, `nextcloud`, `numi`, `obsidian`, `philips-hue-sync`,
+  `plex`
+- `slack`, `telegram`, `tradingview`, `transmission`, `the-unarchiver`,
+  `visual-studio-code`, `vlc`, `vorssaint`, `warp`, `wealthfolio`, `whatsapp`,
+  `zoom`
+
+The cask list reflects the applications selected for this setup and can be
+edited to suit another Mac.
