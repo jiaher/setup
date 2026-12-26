@@ -114,6 +114,7 @@ FORMULAE=(
     gnu-tar
     gnu-indent
     gnu-which
+    go
     grep
     findutils
     bash
@@ -131,38 +132,28 @@ run brew cleanup
 echo "Installing cask apps..."
 # Mirrors the casks currently installed on this Mac.
 CASKS=(
-    adobe-acrobat-reader
     brave-browser
     canva
     daisydisk
     discord
-    google-drive
     hermes-desktop
-    ibkr
     itsycal
-    jellyfin-media-player
     ledger-wallet
+    logitech-g-hub
     microsoft-auto-update
     microsoft-edge
     microsoft-teams
-    mkvtoolnix-app
     nextcloud
-    numi
     obsidian
     philips-hue-sync
-    plex
-    slack
     telegram
-    tradingview
     transmission
     the-unarchiver
     visual-studio-code
     vlc
     vorssaint
     warp
-    wealthfolio
     whatsapp
-    zoom
 )
 run brew install --cask "${CASKS[@]}"
 
